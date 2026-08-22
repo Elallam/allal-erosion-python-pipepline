@@ -1,0 +1,52 @@
+# Erosion-modeling environment for the Allal El Fassi thesis.
+# Geospatial Python is dependency-sensitive: install from conda-forge, not pip,
+# or you WILL hit GDAL/PROJ version clashes. Create with mamba (fast) or conda:
+#
+#   mamba env create -f environment.yml      # preferred
+#   conda env create -f environment.yml      # works, slower
+#   conda activate erosion
+#
+name: erosion
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+
+  # --- core data science (your home turf) ---
+  - numpy
+  - pandas
+  - scipy
+  - scikit-learn          # local RF / metrics if you classify outside GEE
+  - matplotlib
+  - jupyterlab
+  - tqdm
+  - pyyaml
+
+  # --- raster I/O + array-on-a-grid (this replaces ArcGIS raster tools) ---
+  - gdal                  # the engine under everything; let conda pin it
+  - rasterio              # read/write GeoTIFFs
+  - rioxarray             # rasters as xarray DataArrays -> numpy with coords
+  - xarray
+  - dask                  # lazy/chunked arrays for the bigger composites
+
+  # --- vector (watershed boundary, training points) ---
+  - geopandas             # = pandas + geometry column
+  - shapely
+  - pyproj                # CRS handling (EPSG:32629)
+  - fiona
+
+  # --- terrain / hydrology for the LS factor (replaces ArcGIS Flow tools) ---
+  - whitebox              # flow accumulation, slope, fill-depressions
+  - richdem               # backup terrain ops; pick whichever you prefer
+
+  # --- satellite imagery + LULC classification ---
+  - earthengine-api       # Google Earth Engine Python API
+  - geemap                # GEE <-> Python bridge, interactive maps
+  - geedim                # tiled GeoTIFF download from EE (no 50 MB cap)
+
+  # --- cartography / figures (your free ArcGIS replacement for final maps) ---
+  - contextily            # basemap tiles under matplotlib maps
+
+  - pip
+  - pip:
+      - pysheds           # alternative pure-python flow accumulation

@@ -1,0 +1,20 @@
+# data is heavy + reproducible -> never commit it
+data/raw/
+data/interim/
+data/processed/
+outputs/figures/
+outputs/tables/
+# keep the empty folders though
+!**/.gitkeep
+# python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+env/
+# secrets (GEE service-account keys etc.)
+*.json.key
+.env
+# local-only working docs (kept on disk, not tracked)
+SESSION_HANDOFF.md
+report.md

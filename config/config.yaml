@@ -1,0 +1,74 @@
+# ---------------------------------------------------------------------------
+# Project configuration. Edit values here, never hard-code them in scripts.
+# Every constant below should be cited in your manuscript's methods table.
+# ---------------------------------------------------------------------------
+
+study_area: "Allal El Fassi sub-watershed, Upper Sebou, Middle Atlas, Morocco"
+
+# --- spatial reference: all rasters get forced onto THIS grid before any math ---
+crs: "EPSG:32629"          # WGS 84 / UTM Zone 29N (meters)
+resolution: 30             # meters/pixel (Landsat-consistent; locked in your log)
+resampling:
+  continuous: "bilinear"   # for R, K, NDVI, DEM-derived layers
+  categorical: "nearest"   # for LULC / P (never interpolate class codes)
+
+# --- the two reference epochs (endpoints of the series; still used for the
+#     before/after summary and as t0/t1 shortcuts) ---
+epochs:
+  t0: 2005                 # Landsat 5 TM
+  t1: 2025                 # Landsat 8/9 OLI
+
+# --- full annual time series (Article 1 uses the whole trajectory, not just the
+#     two endpoints). R and C are computed for EVERY year; LULC/P per year too. ---
+time_series:
+  start: 2005
+  end: 2025
+  landsat_gap_year: 2012   # no clean sensor (L5 gone, L8 not yet): NDVI interpolated
+                           # from 2011 & 2013; LULC held from 2011.
+
+# --- area of interest used by the download scripts ---------------------------
+# If data/boundary/ holds a shapefile/geojson, the scripts export that polygon's
+# bounding box. Otherwise they fall back to this bbox. REPLACE the bbox with your
+# real watershed extent — these are rough coords for the upper Sebou above the
+# Allal El Fassi dam and are only a starting point. Order: [W, S, E, N] (EPSG:4326).
+aoi:
+  bbox: [-5.55, 32.90, -4.10, 34.10]
+
+# --- rainfall climatology windows per epoch (CHIRPS) -------------------------
+# R is built from a multi-year monthly climatology, not one noisy year. The
+# windows bracket each epoch; widen/shift them to match your data availability.
+r_climatology:
+  t0: [2001, 2010]
+  t1: [2015, 2024]
+
+# --- RUSLE factor constants (each needs a citation in the paper) ---
+rusle:
+  R:
+    mfi_to_R_factor: 1.735        # Arnoldus / Rango-Arnoldus conversion
+  K:
+    metric_si_factor: 0.1317      # US -> metric SI conversion for EPIC K
+  C:
+    # Van der Knijff (2000):  C = exp(-alpha * NDVI / (beta - NDVI))
+    alpha: 2.0
+    beta: 1.0
+  LS:
+    # Moore & Burch (1986)
+    flowacc_exponent: 0.4
+    slope_exponent: 1.3
+    cell_size: 30                 # = resolution; kept explicit for the formula
+  P:
+    default: 1.0                  # no documented conservation practice
+
+# --- FAO soil-loss severity classes (t ha-1 yr-1), for the final reclassification ---
+fao_classes:
+  breaks: [0, 5, 10, 20, 50]      # last class is > 50
+  labels: ["very low", "low", "moderate", "high", "very high"]
+
+# --- relative paths (resolved by src/config.py against the project root) ---
+paths:
+  boundary:  "data/boundary"
+  raw:       "data/raw"
+  interim:   "data/interim"
+  processed: "data/processed"
+  figures:   "outputs/figures"
+  tables:    "outputs/tables"

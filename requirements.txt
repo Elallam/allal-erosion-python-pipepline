@@ -1,0 +1,24 @@
+# pip fallback ONLY if you cannot use conda/mamba (environment.yml is preferred,
+# because GDAL/rasterio/geopandas wheels via pip are fragile). If you must:
+numpy
+pandas
+scipy
+scikit-learn
+matplotlib
+jupyterlab
+pyyaml
+tqdm
+xarray
+rioxarray
+rasterio
+geopandas
+shapely
+pyproj
+fiona
+earthengine-api
+geemap
+geedim
+contextily
+richdem
+pysheds
+whitebox
